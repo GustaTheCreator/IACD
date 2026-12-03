@@ -1,0 +1,18 @@
+# Datasources
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB_heart-disease
+    type: influxdb
+    uid: P37D1604C328F992B
+    access: proxy
+    url: http://influxdb:8086
+    isDefault: true
+    jsonData:
+      version: Flux
+      organization: heart-disease
+      defaultBucket: predictions
+      tlsSkipVerify: false
+    secureJsonData:
+      token: my-super-secret-auth-token
+    editable: true

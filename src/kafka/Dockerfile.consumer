@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Instalar dependências
+RUN pip install --no-cache-dir "kafka-python>=2.2,<3" requests influxdb-client
+
+# Copiar projeto inteiro (o consumer importa config e utils)
+COPY . .
+
+ENV PYTHONPATH=/app:/app/src
+
+# Rodar consumer
+CMD ["python", "src/kafka/consumer.py"]

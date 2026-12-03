@@ -1,0 +1,13 @@
+# Dashboards
+apiVersion: 1
+
+providers:
+  - name: 'Heart Disease Dashboards'
+    orgId: 1
+    folder: 'Heart Disease'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
